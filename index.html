@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0B14">
+<title>สมุดรายจ่ายของฉัน — รู้ว่าเงินอยู่ได้กี่วัน</title>
+<meta name="description" content="ติดตามเงินที่ได้มาเป็นก้อนว่าอยู่ได้กี่วัน พิมพ์บันทึกง่ายๆ สรุปเข้าใจง่าย ระบบอัตโนมัติ">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%23352E46%22/><text y=%22.72em%22 x=%2218%22 font-size=%2260%22>💜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");try{var s=JSON.parse(localStorage.getItem("expense-tracker-v1"));if(s&&s.theme)document.documentElement.dataset.theme=s.theme}catch(e){}</script>
+<script src="auth-config.js"></script>
+<script src="auth.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="welcome">
+<div class="bgfx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><span class="fl" style="left:6%;animation-duration:11s;animation-delay:0s">🪙</span><span class="fl" style="left:20%;animation-duration:14s;animation-delay:2s">✨</span><span class="fl" style="left:34%;animation-duration:10s;animation-delay:5s">💜</span><span class="fl" style="left:50%;animation-duration:13s;animation-delay:1s">🫧</span><span class="fl" style="left:64%;animation-duration:12s;animation-delay:4s">🪙</span><span class="fl" style="left:78%;animation-duration:15s;animation-delay:3s">✨</span><span class="fl" style="left:90%;animation-duration:11s;animation-delay:6s">💸</span></div>
+<div class="lp"><div class="wrap">
+  <nav class="lnav"><div class="lg2"><i>💜</i>สมุดรายจ่ายของฉัน</div><a class="btn sm" href="app.html">เข้าสู่แอป →</a></nav>
+  <section class="lhero">
+    <div>
+      <div class="badge">✨ ฟรี · ไม่ต้องสมัคร · ข้อมูลอยู่ในเครื่องคุณ</div>
+      <h1>รู้ทันทีว่า<br><span class="gt">เงินของคุณ<br>อยู่ได้กี่วัน</span></h1>
+      <p class="lead">พิมพ์แค่ “ชานม 45” ระบบจัดหมวด จำราคา และพยากรณ์วันเงินหมดให้เอง ไม่ต้องกรอกฟอร์มยาวๆ อีกต่อไป</p>
+      <div class="ctas"><a class="btn" href="app.html">เริ่มใช้งานเลย →</a><a class="btn g" href="#how">ดูวิธีใช้</a></div>
+      <label class="skip"><input type="checkbox" id="skipc"> ข้ามหน้านี้ครั้งต่อไป เข้าแอปเลย</label>
+    </div>
+    <div class="card demo rv">
+      <div class="lbl2" style="margin-top:0">ลองพิมพ์ดู</div>
+      <div class="fi"><span id="demoIn"></span><b class="caret"></b></div>
+      <div class="fo" id="demoOut">ระบบจะอ่านให้เองตรงนี้</div>
+      <div class="dv"></div>
+      <div class="lbl2" style="margin-top:0">เงินคงเหลือของคุณตอนนี้</div>
+      <div class="num2" id="lBal">฿0</div>
+      <div class="sub" id="lMsg"></div>
+    </div>
+  </section>
+  <h2 class="sec-t rv">ทุกอย่างที่ต้องใช้ ในที่เดียว</h2><p class="sec-s">เรียบง่ายสำหรับคนใช้เงินไม่เยอะ แต่ฉลาดพอจะบอกว่าเงินพอไหม</p>
+  <div class="feat"><div class="card fc rv"><div class="fi2">✍️</div><h3>พิมพ์แล้วบันทึกเลย</h3><p>พิมพ์ “ชานม 45” ระบบอ่านจำนวนเงิน หมวด และวันที่ให้เอง ไม่ต้องกรอกฟอร์มยาว</p></div><div class="card fc rv"><div class="fi2">⏳</div><h3>เงินแต่ละก้อนอยู่ได้กี่วัน</h3><p>ได้เงินมา 500 แล้วหมดใน 3 วัน? ดูเทียบได้ทุกก้อน รู้ว่าก้อนไหนหมดเร็ว</p></div><div class="card fc rv"><div class="fi2">🔮</div><h3>พยากรณ์วันเงินหมด</h3><p>คำนวณจากการใช้ 7 วันล่าสุด บอกวันที่เงินจะหมด และควรใช้วันละเท่าไหร่</p></div><div class="card fc rv"><div class="fi2">⚡</div><h3>ทำเองอัตโนมัติ</h3><p>จำราคาเดิม จัดหมวดเอง ตั้งค่ารถรายวัน หรือเงินเข้ารายสัปดาห์ได้</p></div><div class="card fc rv"><div class="fi2">📊</div><h3>สรุปที่อ่านรู้เรื่อง</h3><p>“ประหยัดกว่าเดือนก่อน 12%” พร้อมกราฟวงกลมและแท่ง ไม่ต้องตีความเอง</p></div><div class="card fc rv"><div class="fi2">🔒</div><h3>ข้อมูลอยู่ในเครื่องคุณ</h3><p>ไม่ต้องสมัคร ไม่ส่งข้อมูลไปไหน สำรองและย้ายเครื่องได้ด้วยไฟล์เดียว</p></div></div>
+  <h2 class="sec-t rv" id="how">เริ่มใน 3 ขั้นตอน</h2><p class="sec-s">ใช้เวลาไม่ถึงนาที</p>
+  <div class="steps"><div class="card st rv"><b>1</b><h3>ได้เงินมา</h3><p>พิมพ์ “ได้เงิน 500” ระบบเปิดเงินก้อนใหม่ให้</p></div><div class="card st rv"><b>2</b><h3>จ่ายเมื่อไหร่ก็พิมพ์</h3><p>“ข้าวมันไก่ 50” หรือกดปุ่มรายการที่ใช้บ่อยครั้งเดียวจบ</p></div><div class="card st rv"><b>3</b><h3>ดูว่าอยู่ได้อีกกี่วัน</h3><p>หน้าแรกบอกเงินที่เหลือและวันที่เงินจะหมดทันที</p></div></div>
+  <section class="cta rv"><h2>พร้อมแล้วใช่ไหม?</h2><p>เริ่มบันทึกรายการแรกได้เลย ไม่ต้องตั้งค่าอะไร</p><a class="btn" href="app.html">เข้าสู่แอป →</a></section>
+  <div class="ft">สมุดรายจ่ายของฉัน · HTML + CSS + JavaScript ล้วน</div>
+</div></div>
+<script src="app.js"></script>
+</body>
+</html>

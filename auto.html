@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0B14">
+<title>อัตโนมัติ — สมุดรายจ่ายของฉัน</title>
+<meta name="description" content="ติดตามเงินที่ได้มาเป็นก้อนว่าอยู่ได้กี่วัน พิมพ์บันทึกง่ายๆ สรุปเข้าใจง่าย ระบบอัตโนมัติ">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%23352E46%22/><text y=%22.72em%22 x=%2218%22 font-size=%2260%22>💜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");try{var s=JSON.parse(localStorage.getItem("expense-tracker-v1"));if(s&&s.theme)document.documentElement.dataset.theme=s.theme}catch(e){}</script>
+<script src="auth-config.js"></script>
+<script src="auth.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auto">
+<div class="wrap">
+<header class="mbar" id="mbar"></header>
+<main class="page">
+  <h1>อัตโนมัติ</h1><div class="sub">ให้ระบบทำงานแทนคุณ และจัดการข้อมูล</div>
+  <div class="card">
+    <h2>ระบบอัจฉริยะ</h2><div class="hint">เปิด-ปิดได้ตามต้องการ</div>
+    <div class="setr"><div><b>✨ จัดหมวดให้อัตโนมัติ</b><div class="d">พิมพ์ “ชานม” ระบบรู้ว่าเป็นเครื่องดื่ม</div></div><input type="checkbox" class="sw" id="cAuto" aria-label="จัดหมวดอัตโนมัติ"></div>
+    <div class="setr"><div><b>🧠 จำราคาและหมวดจากที่เคยบันทึก</b><div class="d">พิมพ์แค่ “ชานม” ระบบใส่ราคาเดิมให้</div></div><input type="checkbox" class="sw" id="cLearn" aria-label="จำราคาอัตโนมัติ"></div>
+    <div class="setr"><div><b>🗞️ สรุปประจำสัปดาห์</b><div class="d">เด้งสรุปสัปดาห์ที่แล้วทุกวันจันทร์</div></div><input type="checkbox" class="sw" id="cRecap" aria-label="สรุปประจำสัปดาห์"></div>
+    <div class="setr"><div><b>⚠️ เตือนเมื่อเงินเหลือน้อย</b><div class="d">แสดงแถบเตือนที่หน้าบันทึก</div></div><select id="cLow" aria-label="เกณฑ์เตือน"><option value="10">ต่ำกว่า 10%</option><option value="20">ต่ำกว่า 20%</option><option value="30">ต่ำกว่า 30%</option></select></div>
+  </div>
+  <div class="card">
+    <h2>⚡ รายการซ้ำอัตโนมัติ</h2>
+    <div class="hint">ตั้งรายจ่ายหรือเงินที่เข้ามาซ้ำๆ ระบบเพิ่มให้เองทุกครั้งที่เปิดเว็บ และเติมย้อนหลังให้ถ้าลืมเปิด</div>
+    <div class="auto">
+      <div><label class="f" for="rKind">ประเภท</label><select id="rKind"><option value="out">รายจ่าย</option><option value="in">ได้เงิน</option></select></div>
+      <div><label class="f" for="rNote">ชื่อรายการ</label><input id="rNote" type="text" maxlength="40" placeholder="ค่ารถ"></div>
+      <div><label class="f" for="rAmt">จำนวน (บาท)</label><input id="rAmt" type="number" min="0" inputmode="decimal" placeholder="40"></div>
+      <div><label class="f" for="rFreq">ความถี่</label><select id="rFreq"><option value="all">ทุกวัน</option><option value="wk">จันทร์–ศุกร์</option><option value="w">ทุกสัปดาห์</option><option value="m">ทุกเดือน</option></select></div>
+      <div id="rOnW" style="display:none;grid-column:1/-1"><label class="f" for="rOn">วันไหน</label><select id="rOn"></select></div>
+    </div>
+    <button class="btn" id="rAdd" style="margin-top:12px;width:100%">เพิ่ม</button>
+    <div id="rList" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h2>💾 ข้อมูลของคุณ</h2><div class="hint">เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ควรสำรองไว้เป็นระยะ</div>
+    <div class="tools" style="margin-top:0"><button class="btn g" id="csv">ดาวน์โหลด Excel (CSV)</button><button class="btn g" id="bak">สำรองข้อมูล</button><button class="btn g" id="rst">นำข้อมูลสำรองกลับมา</button><button class="btn g" id="wipe">ล้างข้อมูลทั้งหมด</button><input type="file" id="file" accept=".json" hidden></div>
+  </div>
+</main>
+</div>
+<nav class="dock" id="dock" aria-label="เมนูหลัก"></nav>
+<script src="app.js"></script>
+</body>
+</html>
